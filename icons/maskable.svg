@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="有数可遮罩图标">
+  <rect width="512" height="512" rx="160" fill="#0f766e"/>
+  <rect x="112" y="116" width="288" height="280" rx="48" fill="#f8fafc" opacity="0.98"/>
+  <rect x="156" y="238" width="42" height="122" rx="14" fill="#0f766e"/>
+  <rect x="235" y="194" width="42" height="166" rx="14" fill="#14b8a6"/>
+  <rect x="314" y="164" width="42" height="196" rx="14" fill="#f59e0b"/>
+  <path d="M156 219 256 187 335 224" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="156" cy="219" r="10" fill="#0f172a"/>
+  <circle cx="256" cy="187" r="10" fill="#0f172a"/>
+  <circle cx="335" cy="224" r="10" fill="#0f172a"/>
+</svg>

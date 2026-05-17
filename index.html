@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="有数" />
+    <meta name="description" content="有数：个人资产看板，支持本地优先的 Web + PWA 体验。" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>有数</title>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v10" />
+        <path d="m8 11 4 4 4-4" />
+        <path d="M4 17v3h16v-3" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 21V11" />
+        <path d="m8 15 4-4 4 4" />
+        <path d="M4 7v3h16V7" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A8.7 8.7 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="M4 20h4" />
+        <path d="M14.5 5.5 18.5 9.5 8 20H4v-4.5Z" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18" />
+        <path d="M8 6V4h8v2" />
+        <path d="M6 6l1 14h10l1-14" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 19V5" />
+        <path d="M4 19h16" />
+        <path d="M8 16v-5" />
+        <path d="M12 16V8" />
+        <path d="M16 16v-9" />
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M3 7h18v10H3z" />
+        <path d="M16 12h5v5h-5a2.5 2.5 0 0 1 0-5z" />
+        <path d="M16.5 14.5h.01" />
+      </symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6 7v5l-4 2v-7Z" />
+      </symbol>
+      <symbol id="icon-activity" viewBox="0 0 24 24">
+        <path d="M4 12h4l2-5 4 10 2-5h4" />
+      </symbol>
+      <symbol id="icon-tag" viewBox="0 0 24 24">
+        <path d="M20 13 13 20a2 2 0 0 1-2.8 0L4 13V4h9l7 7a2 2 0 0 1 0 2Z" />
+        <circle cx="8.5" cy="8.5" r="1.2" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4 10-10" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24">
+        <path d="M6 8h12l-1 12H7z" />
+        <path d="M9 8a3 3 0 0 1 6 0" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">有数</div>
+          <div class="brand-copy">
+            <h1>有数</h1>
+            <p>个人资产看板</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeButton" class="icon-button" type="button" aria-label="切换主题" title="切换主题">
+            <svg class="icon"><use href="#icon-moon"></use></svg>
+          </button>
+          <button id="installButton" class="button secondary icon-text" type="button" hidden>
+            <svg class="icon"><use href="#icon-download"></use></svg>
+            <span>安装</span>
+          </button>
+          <button id="exportButton" class="button secondary icon-text" type="button">
+            <svg class="icon"><use href="#icon-download"></use></svg>
+            <span>导出</span>
+          </button>
+          <button id="importButton" class="button secondary icon-text" type="button">
+            <svg class="icon"><use href="#icon-upload"></use></svg>
+            <span>导入</span>
+          </button>
+          <button id="addAssetButton" class="button primary icon-text" type="button">
+            <svg class="icon"><use href="#icon-plus"></use></svg>
+            <span>新增资产</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="section-nav" aria-label="页面导航">
+        <a href="#overview">总览</a>
+        <a href="#assets">资产</a>
+        <a href="#records">记录</a>
+        <a href="#analysis">分析</a>
+        <a href="#settings">设置</a>
+      </nav>
+
+      <main class="page">
+        <section id="overview" class="band">
+          <div class="section-head">
+            <div>
+              <h2>总览</h2>
+              <p>净资产、持有成本和最近变化</p>
+            </div>
+            <p id="lastSavedText" class="muted">本地数据</p>
+          </div>
+
+          <div id="summaryGrid" class="summary-grid"></div>
+
+          <div class="overview-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>净资产趋势</h3>
+                  <p>最近若干次保存形成的变化轨迹</p>
+                </div>
+              </div>
+              <div id="trendChart" class="chart-panel"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>资产结构</h3>
+                  <p>按类型汇总的当前占比</p>
+                </div>
+              </div>
+              <div id="allocationList" class="bar-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="assets" class="band">
+          <div class="section-head">
+            <div>
+              <h2>资产</h2>
+              <p>搜索、筛选、编辑和快速维护</p>
+            </div>
+          </div>
+
+          <div class="toolbar panel">
+            <label class="input-shell search-shell" for="searchInput">
+              <svg class="icon"><use href="#icon-search"></use></svg>
+              <input id="searchInput" type="search" placeholder="搜索资产、标签、备注" autocomplete="off" />
+            </label>
+
+            <label class="control-shell">
+              <span>类型</span>
+              <select id="typeFilter" aria-label="按类型筛选"></select>
+            </label>
+
+            <label class="control-shell">
+              <span>状态</span>
+              <select id="statusFilter" aria-label="按状态筛选"></select>
+            </label>
+          </div>
+
+          <div id="assetGrid" class="asset-grid"></div>
+        </section>
+
+        <section id="records" class="band">
+          <div class="section-head">
+            <div>
+              <h2>记录</h2>
+              <p>最近的资产变动</p>
+            </div>
+          </div>
+
+          <div id="activityList" class="timeline"></div>
+        </section>
+
+        <section id="analysis" class="band">
+          <div class="section-head">
+            <div>
+              <h2>分析</h2>
+              <p>盈亏、集中度和结构变化</p>
+            </div>
+          </div>
+
+          <div class="analysis-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>结构洞察</h3>
+                  <p>从持有资产里提炼出来的关键信号</p>
+                </div>
+              </div>
+              <ul id="insightList" class="insight-list"></ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>单项盈亏</h3>
+                  <p>按绝对盈亏排序的资产表现</p>
+                </div>
+              </div>
+              <div id="profitBars" class="bar-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="settings" class="band">
+          <div class="section-head">
+            <div>
+              <h2>设置</h2>
+              <p>主题、币种和本地备份</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>显示</h3>
+                  <p>控制界面和金额格式</p>
+                </div>
+              </div>
+
+              <div class="stack">
+                <label class="control-block">
+                  <span>主题</span>
+                  <select id="themeSelect" aria-label="主题">
+                    <option value="system">跟随系统</option>
+                    <option value="light">浅色</option>
+                    <option value="dark">深色</option>
+                  </select>
+                </label>
+
+                <label class="control-block">
+                  <span>显示币种</span>
+                  <select id="currencySelect" aria-label="显示币种"></select>
+                </label>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>备份</h3>
+                  <p>导入、导出和重置示例数据</p>
+                </div>
+              </div>
+
+              <div class="stack">
+                <p class="muted">数据先保存在浏览器本地，后续可以再接云同步。</p>
+                <div class="button-row">
+                  <button id="resetButton" class="button secondary icon-text" type="button">
+                    <svg class="icon"><use href="#icon-check"></use></svg>
+                    <span>恢复示例</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <button id="fabAddButton" class="fab" type="button" aria-label="新增资产" title="新增资产">
+        <svg class="icon"><use href="#icon-plus"></use></svg>
+      </button>
+    </div>
+
+    <dialog id="assetDialog" class="asset-dialog">
+      <form id="assetForm" class="dialog-form" novalidate>
+        <div class="dialog-head">
+          <div>
+            <h2 id="dialogTitle">新增资产</h2>
+            <p>快速录入资产信息</p>
+          </div>
+          <button id="closeDialogButton" class="icon-button" type="button" aria-label="关闭">
+            <svg class="icon"><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+
+        <input type="hidden" id="assetId" />
+
+        <div class="form-grid">
+          <label class="control-block">
+            <span>名称</span>
+            <input id="assetName" type="text" required maxlength="120" />
+          </label>
+
+          <label class="control-block">
+            <span>类型</span>
+            <select id="assetType"></select>
+          </label>
+
+          <label class="control-block">
+            <span>状态</span>
+            <select id="assetStatus"></select>
+          </label>
+
+          <label class="control-block">
+            <span>购入日期</span>
+            <input id="assetAcquiredAt" type="date" />
+          </label>
+
+          <label class="control-block">
+            <span>购入成本</span>
+            <input id="assetCost" type="number" min="0" step="0.01" inputmode="decimal" />
+          </label>
+
+          <label class="control-block">
+            <span>当前估值 / 成交价</span>
+            <input id="assetCurrentValue" type="number" min="0" step="0.01" inputmode="decimal" />
+          </label>
+
+          <label class="control-block">
+            <span>地点 / 位置</span>
+            <input id="assetLocation" type="text" maxlength="120" />
+          </label>
+
+          <label class="control-block">
+            <span>标签</span>
+            <input id="assetTags" type="text" placeholder="办公, 高频, 收藏" maxlength="160" />
+          </label>
+
+          <label class="control-block full">
+            <span>备注</span>
+            <textarea id="assetNotes" rows="4" maxlength="500"></textarea>
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="deleteAssetButton" class="button danger secondary" type="button" hidden>
+            <svg class="icon"><use href="#icon-trash"></use></svg>
+            <span>删除</span>
+          </button>
+          <div class="spacer"></div>
+          <button id="cancelDialogButton" class="button secondary" type="button">取消</button>
+          <button class="button primary" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <input id="importInput" type="file" accept="application/json" hidden />
+    <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
